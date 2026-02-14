@@ -1,0 +1,121 @@
+/* src/Clock.css */
+.clock-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0 20px;
+  font-family: Arial, sans-serif;
+}
+
+.analog-clock {
+  position: relative;
+  width: 140px;
+  height: 140px;
+}
+
+.clock-face {
+  width: 100%;
+  height: 100%;
+  border: 8px solid #333;
+  border-radius: 50%;
+  position: relative;
+  background: #fff;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+.number {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  font-size: 18px;
+  font-weight: bold;
+  color: #333;
+}
+
+.number-12 { transform: rotate(0deg);   }
+.number-1  { transform: rotate(30deg);  }
+.number-2  { transform: rotate(60deg);  }
+.number-3  { transform: rotate(90deg);  }
+.number-4  { transform: rotate(120deg); }
+.number-5  { transform: rotate(150deg); }
+.number-6  { transform: rotate(180deg); }
+.number-7  { transform: rotate(210deg); }
+.number-8  { transform: rotate(240deg); }
+.number-9  { transform: rotate(270deg); }
+.number-10 { transform: rotate(300deg); }
+.number-11 { transform: rotate(330deg); }
+
+.number span {
+  display: block;
+  transform: rotate(calc(-1 * var(--rot))); /* counter-rotate text */
+}
+
+.hand {
+  position: absolute;
+  bottom: 50%;
+  left: 50%;
+  transform-origin: bottom center;
+  border-radius: 4px;
+  transition: transform 0.05s cubic-bezier(0.4, 2.0, 0.2, 1); /* smooth but snappy */
+}
+
+.hour {
+  width: 6px;
+  height: 40px;
+  background: #000;
+  transform: translateX(-50%);
+  border-radius: 3px 3px 0 0;
+}
+
+.minute {
+  width: 4px;
+  height: 60px;
+  background: #000;
+  transform: translateX(-50%);
+  border-radius: 2px 2px 0 0;
+}
+
+/* .second {
+  width: 2px;
+  height: 65px;
+  background: red;
+  transform: translateX(-50%);
+} */
+
+.center-dot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  background: #333;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  border: 2px solid #fff;
+  box-shadow: 0 0 6px rgba(0,0,0,0.4);
+}
+
+.info {
+  margin-top: 10px;
+  font-size: 18px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.flag {
+  font-size: 24px;
+}
+
+.city {
+  color: #222;
+}
+
+.digital {
+  margin-top: 6px;
+  font-size: 14px;
+  color: #555;
+  font-family: monospace;
+}
